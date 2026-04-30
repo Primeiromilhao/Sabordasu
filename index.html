@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabordasu com graça | Experiências Gastronómicas no Porto</title>
+    <meta name="description" content="Sabordasu com graça: Descubra os melhores sabores e restaurantes do Porto. Um guia curado com elegância e tradição.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #A52A2A; /* Deep Berry / Brown */
+            --deep-black: #1A1A1A;
+            --text-main: #2D2D2D;
+            --text-muted: #7A7A7A;
+            --bg-light: #FFFFFF;
+            --bg-alt: #FFF9F5; /* Warm Cream */
+            --gold: #D4AF37;
+            --border: #F0E6E0;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-black);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--deep-black);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), url('sabordasu_assets/sabordasu_cake_enhanced_1_1777532022463.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: white;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .hero-tag {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: white;
+            text-decoration: none;
+            padding: 1.2rem 2.5rem;
+            font-weight: 600;
+            border-radius: 4px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(165, 42, 42, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 1.2rem 2.5rem;
+            font-weight: 600;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+        }
+
+        /* --- Section Headers --- */
+        .section-header {
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--deep-black);
+            color: white;
+            border-color: var(--deep-black);
+        }
+
+        /* --- Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .card-img {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(1.02) contrast(1.05);
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-red);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-meta {
+            font-size: 0.75rem;
+            color: var(--primary-red);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* --- CTA --- */
+        .cta {
+            background: var(--bg-alt);
+            padding: 6rem 0;
+        }
+
+        .cta-card {
+            background: var(--deep-black);
+            color: white;
+            padding: 5rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: #000;
+            color: #999;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer .logo { color: white; margin-bottom: 1rem; display: inline-block; }
+
+        .fade-in { animation: fadeIn 1s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">SABOR<span>DASU</span></a>
+            <ul class="nav-links">
+                <li><a href="#vitrine">Vitrine</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content fade-in">
+            <span class="hero-tag">Sabordasu com graça</span>
+            <h1>A Arte de <span>Bem Comer</span> <br>no Coração do Porto</h1>
+            <p>Uma curadoria exclusiva dos segredos gastronómicos mais refinados da Invicta.</p>
+            <a href="#vitrine" class="btn-primary">Ver Especialidades</a>
+        </div>
+    </header>
+
+    <main id="vitrine">
+        <section class="section-header">
+            <div class="container">
+                <span class="subtitle">Especialidades com Graça</span>
+                <h2>A Nossa Vitrine de Delícias</h2>
+                <div class="filters" id="filters">
+                    <button class="filter-btn active" onclick="filter('Todos')">Todos</button>
+                    <button class="filter-btn" onclick="filter('Doçaria de Celebração')">Doçaria de Celebração</button>
+                    <button class="filter-btn" onclick="filter('Copos Gourmet & Sobremesas')">Copos Gourmet</button>
+                    <button class="filter-btn" onclick="filter('Pastelaria Artesanal')">Pastelaria</button>
+                    <button class="filter-btn" onclick="filter('Cozinha de Conforto')">Cozinha de Conforto</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid container" id="grid"></section>
+    </main>
+
+    <section class="cta">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Deseja algo personalizado?</h2>
+                <p>Fazemos encomendas especiais para os seus momentos mais importantes.</p>
+                <br>
+                <a href="https://wa.me/351912345678" target="_blank" class="btn-whatsapp">Falar no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <a href="#" class="logo">SABOR<span>DASU</span></a>
+        <p>A elegância do paladar e a tradição do Porto num só guia.</p>
+        <p style="font-size: 0.8rem; margin-top: 2rem;">&copy; 2026 Sabordasu com graça. Todos os direitos reservados.</p>
+    </footer>
+
+    <div id="modal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="document.getElementById('modal').style.display='none'">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const specialties = [
+            {
+                name: "Bolo de Chocolate Supremo",
+                category: "Doçaria de Celebração",
+                tag: "Premium",
+                image: "sabordasu_assets/sabordasu_bolo_chocolate_1777531319335.png",
+                desc: "O clássico supremo da Sabordasu, com textura rica e decoração elegante."
+            },
+            {
+                name: "Bolo de Chocolate e Laranja",
+                category: "Doçaria de Celebração",
+                tag: "Especialidade",
+                image: "sabordasu_assets/sabordasu_cake_enhanced_1_1777532022463.png",
+                desc: "A frescura da laranja encontra a intensidade do melhor chocolate."
+            },
+            {
+                name: "Bolo Mesclado de Chocolate",
+                category: "Doçaria de Celebração",
+                tag: "Clássico",
+                image: "sabordasu_assets/sabordasu_swirl_cake_enhanced_1777532145127.png",
+                desc: "A harmonia visual e de sabor entre a baunilha e o chocolate."
+            },
+            {
+                name: "Bolo de Chocolate com Calda",
+                category: "Doçaria de Celebração",
+                tag: "Irresistível",
+                image: "sabordasu_assets/sabordasu_drizzle_cake_enhanced_1777532485733.png",
+                desc: "Cobertura brilhante e generosa para os amantes de chocolate."
+            },
+            {
+                name: "Bolo de Chocolate com Granulado",
+                category: "Doçaria de Celebração",
+                tag: "Festivo",
+                image: "sabordasu_assets/sabordasu_cake_sprinkles_enhanced_1777532456033.png",
+                desc: "O bolo perfeito para celebrar os momentos mais doces."
+            },
+            {
+                name: "Biscoitos de Geleia Artesanais",
+                category: "Pastelaria Artesanal",
+                tag: "Feito à Mão",
+                image: "sabordasu_assets/sabordasu_biscoitos_geleia_1777531345457.png",
+                desc: "Biscoitos amanteigados que derretem na boca com o toque da nossa geleia."
+            },
+            {
+                name: "Biscoitos Gourmet Seleção",
+                category: "Pastelaria Artesanal",
+                tag: "Artesanal",
+                image: "sabordasu_assets/sabordasu_cookies_enhanced_1777532051840.png",
+                desc: "Uma seleção rigorosa dos nossos melhores biscoitos artesanais."
+            },
+            {
+                name: "Copos Gourmet de Chocolate",
+                category: "Copos Gourmet & Sobremesas",
+                tag: "Indulgente",
+                image: "sabordasu_assets/sabordasu_copo_gourmet_1777531439968.png",
+                desc: "Camadas de chocolate e texturas suaves em porções individuais."
+            },
+            {
+                name: "Copos de Mousse de Chocolate",
+                category: "Copos Gourmet & Sobremesas",
+                tag: "Premium",
+                image: "sabordasu_assets/sabordasu_cups_enhanced_1777532084759.png",
+                desc: "Mousse aveludada com decoração de fruta fresca."
+            },
+            {
+                name: "Copos de Laranja e Creme",
+                category: "Copos Gourmet & Sobremesas",
+                tag: "Frescura",
+                image: "sabordasu_assets/sabordasu_orange_cups_enhanced_1777532513346.png",
+                desc: "A leveza do creme de laranja numa sobremesa refrescante."
+            },
+            {
+                name: "Mousse de Chocolate Intensa",
+                category: "Copos Gourmet & Sobremesas",
+                tag: "Gourmet",
+                image: "sabordasu_assets/sabordasu_choc_cups_enhanced_2_1777532541737.png",
+                desc: "O sabor puro do cacau numa textura cremosa e inesquecível."
+            },
+            {
+                name: "Tarte Dourada de Amêndoa",
+                category: "Copos Gourmet & Sobremesas",
+                tag: "Caseiro",
+                image: "sabordasu_assets/sabordasu_tart_enhanced_1777532175699.png",
+                desc: "A nossa tarte de amêndoa, crocante por fora e macia por dentro."
+            },
+            {
+                name: "Taça Especial de Sobremesa",
+                category: "Copos Gourmet & Sobremesas",
+                tag: "Familiar",
+                image: "sabordasu_assets/sabordasu_special_bowl_enhanced_1777532601182.png",
+                desc: "A sobremesa perfeita para partilhar com quem mais gosta."
+            },
+            {
+                name: "Guisado Tradicional Português",
+                category: "Cozinha de Conforto",
+                tag: "Tradição",
+                image: "sabordasu_assets/sabordasu_guisado_tradicional_1777531410572.png",
+                desc: "Carne tenra e batatas suculentas cozinhadas lentamente."
+            },
+            {
+                name: "Guisado de Carne com Legumes",
+                category: "Cozinha de Conforto",
+                tag: "Conforto",
+                image: "sabordasu_assets/sabordasu_stew_enhanced_1777532115186.png",
+                desc: "O sabor genuíno da cozinha de casa em cada colherada."
+            },
+            {
+                name: "Lentilhas à Moda da Su",
+                category: "Cozinha de Conforto",
+                tag: "Nutritivo",
+                image: "sabordasu_assets/sabordasu_lentils_enhanced_1777532571145.png",
+                desc: "As nossas lentilhas tradicionais, ricas em sabor e nutrientes."
+            }
+        ];
+
+        function render(data) {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            data.forEach((s, i) => {
+                const card = document.createElement('div');
+                card.className = 'card fade-in';
+                card.style.animationDelay = (i * 0.1) + 's';
+                card.innerHTML = `
+                    <div class="card-img">
+                        <div class="badge">${s.tag}</div>
+                        <img src="${s.image}" alt="${s.name}">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">${s.category}</div>
+                        <h3 class="card-title">${s.name}</h3>
+                    </div>
+                `;
+                card.onclick = () => openModal(s);
+                grid.appendChild(card);
+            });
+        }
+
+        function filter(cat) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active');
+                if(b.textContent === cat || (cat === 'Todos' && b.textContent === 'Todos')) b.classList.add('active');
+            });
+            const filtered = cat === 'Todos' ? specialties : specialties.filter(s => s.category === cat);
+            render(filtered);
+        }
+
+        function openModal(s) {
+            const modal = document.getElementById('modal');
+            const body = document.getElementById('modalBody');
+            const msg = encodeURIComponent(`Olá! Gostaria de encomendar: ${s.name}.`);
+            body.innerHTML = `
+                <div style="text-align: center;">
+                    <img src="${s.image}" style="width: 100%; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <h2 style="margin-bottom: 1rem;">${s.name}</h2>
+                    <p style="color: #666; margin-bottom: 2rem;">${s.desc}</p>
+                    <a href="https://wa.me/351912345678?text=${msg}" target="_blank" class="btn-whatsapp" style="width: 100%; justify-content: center;">
+                        Encomendar via WhatsApp
+                    </a>
+                </div>
+            `;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            document.getElementById('modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        render(specialties);
+    </script>
+</body>
+</html>
