@@ -9,6 +9,29 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="Sabordasu com graça | Experiências Gastronómicas no Porto">
+    <meta property="og:description" content="Descubra a arte de bem comer no coração do Porto. Doces artesanais, cozinha de conforto e momentos inesquecíveis.">
+    <meta property="og:image" content="sabordasu_assets/sabordasu_cake_enhanced_1_1777532022463.png">
+    <meta property="og:url" content="https://primeiromilhao.github.io/Sabordasu/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FoodEstablishment",
+      "name": "Sabordasu com graça",
+      "image": "sabordasu_assets/sabordasu_cake_enhanced_1_1777532022463.png",
+      "description": "Experiências gastronómicas no Porto.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Porto, Portugal",
+        "addressLocality": "Porto",
+        "addressCountry": "PT"
+      }
+    }
+    </script>
+    
     <style>
         :root {
             --primary-red: #A52A2A; /* Deep Berry / Brown */
@@ -20,7 +43,11 @@
             --gold: #D4AF37;
             --border: #F0E6E0;
             --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
+
+        .rv { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .rv.on { opacity: 1; transform: translateY(0); }
 
         * {
             margin: 0;
@@ -353,6 +380,13 @@
 
         .fade-in { animation: fadeIn 1s ease forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            #sobre .container { grid-template-columns: 1fr !important; gap: 2rem !important; }
+            #contacto div { grid-template-columns: 1fr !important; }
+            .hero h1 { font-size: 2.5rem; }
+            .cta-card { padding: 3rem 1.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -361,8 +395,8 @@
             <a href="#" class="logo">SABOR<span>DASU</span></a>
             <ul class="nav-links">
                 <li><a href="#vitrine">Vitrine</a></li>
-                <li><a href="#">Sobre</a></li>
-                <li><a href="#">Contacto</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contacto">Contacto</a></li>
             </ul>
         </div>
     </nav>
@@ -394,6 +428,44 @@
         <section class="grid container" id="grid"></section>
     </main>
 
+    <section id="sobre" class="cta rv" style="background: var(--bg-alt); padding: 10rem 0;">
+        <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <div class="about-img">
+                <img src="sabordasu_assets/sabordasu_cake_enhanced_1_1777532022463.png" style="width: 100%; border-radius: 20px; box-shadow: var(--card-shadow);">
+            </div>
+            <div class="about-text">
+                <span class="subtitle">A Nossa História</span>
+                <h2 style="font-size: 3rem; margin-bottom: 2rem;">Tradição com um Toque de <span>Graça</span></h2>
+                <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">A Sabordasu nasceu da paixão pelos sabores autênticos e pela elegância da mesa portuguesa. No coração do Porto, criamos momentos que alimentam não só o corpo, mas também a alma.</p>
+                <p style="font-size: 1.1rem; color: var(--text-muted);">Cada bolo, cada biscoito e cada prato de conforto é preparado com ingredientes selecionados e um rigor artesanal que honra as nossas raízes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="cta rv" style="background: white; padding: 8rem 0;">
+        <div class="container">
+            <div class="section-header" style="padding-top: 0;">
+                <span class="subtitle">Fale Connosco</span>
+                <h2>Estamos à sua Espera</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem;">
+                <div style="background: var(--bg-alt); padding: 3rem; border-radius: 20px; border: 1px solid var(--border);">
+                    <h3 style="margin-bottom: 1.5rem;">Informações</h3>
+                    <p style="margin-bottom: 1rem;"><strong>📍 Localização:</strong> Porto, Portugal</p>
+                    <p style="margin-bottom: 1rem;"><strong>📞 Telefone/WhatsApp:</strong> +351 912 345 678</p>
+                    <p style="margin-bottom: 2rem;"><strong>📧 Email:</strong> geral@sabordasu.com</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--primary-red); text-decoration: none; font-weight: 700;">Instagram</a>
+                        <a href="#" style="color: var(--primary-red); text-decoration: none; font-weight: 700;">Facebook</a>
+                    </div>
+                </div>
+                <div style="border-radius: 20px; overflow: hidden; height: 350px; background: #eee; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">
+                    <p style="color: #999;">[Mapa Interativo Placeholder]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="cta">
         <div class="container">
             <div class="cta-card">
@@ -421,6 +493,7 @@
     <script>
         const specialties = [
             {
+                id: "bolo-supremo",
                 name: "Bolo de Chocolate Supremo",
                 category: "Doçaria de Celebração",
                 tag: "Premium",
@@ -428,6 +501,7 @@
                 desc: "O clássico supremo da Sabordasu, com textura rica e decoração elegante."
             },
             {
+                id: "chocolate-laranja",
                 name: "Bolo de Chocolate e Laranja",
                 category: "Doçaria de Celebração",
                 tag: "Especialidade",
@@ -435,6 +509,7 @@
                 desc: "A frescura da laranja encontra a intensidade do melhor chocolate."
             },
             {
+                id: "bolo-mesclado",
                 name: "Bolo Mesclado de Chocolate",
                 category: "Doçaria de Celebração",
                 tag: "Clássico",
@@ -442,6 +517,7 @@
                 desc: "A harmonia visual e de sabor entre a baunilha e o chocolate."
             },
             {
+                id: "chocolate-calda",
                 name: "Bolo de Chocolate com Calda",
                 category: "Doçaria de Celebração",
                 tag: "Irresistível",
@@ -449,6 +525,7 @@
                 desc: "Cobertura brilhante e generosa para os amantes de chocolate."
             },
             {
+                id: "chocolate-granulado",
                 name: "Bolo de Chocolate com Granulado",
                 category: "Doçaria de Celebração",
                 tag: "Festivo",
@@ -456,6 +533,7 @@
                 desc: "O bolo perfeito para celebrar os momentos mais doces."
             },
             {
+                id: "biscoitos-geleia",
                 name: "Biscoitos de Geleia Artesanais",
                 category: "Pastelaria Artesanal",
                 tag: "Feito à Mão",
@@ -463,6 +541,7 @@
                 desc: "Biscoitos amanteigados que derretem na boca com o toque da nossa geleia."
             },
             {
+                id: "biscoitos-gourmet",
                 name: "Biscoitos Gourmet Seleção",
                 category: "Pastelaria Artesanal",
                 tag: "Artesanal",
@@ -470,6 +549,7 @@
                 desc: "Uma seleção rigorosa dos nossos melhores biscoitos artesanais."
             },
             {
+                id: "copos-chocolate",
                 name: "Copos Gourmet de Chocolate",
                 category: "Copos Gourmet & Sobremesas",
                 tag: "Indulgente",
@@ -477,6 +557,7 @@
                 desc: "Camadas de chocolate e texturas suaves em porções individuais."
             },
             {
+                id: "mousse-chocolate-copo",
                 name: "Copos de Mousse de Chocolate",
                 category: "Copos Gourmet & Sobremesas",
                 tag: "Premium",
@@ -484,6 +565,7 @@
                 desc: "Mousse aveludada com decoração de fruta fresca."
             },
             {
+                id: "copos-laranja",
                 name: "Copos de Laranja e Creme",
                 category: "Copos Gourmet & Sobremesas",
                 tag: "Frescura",
@@ -491,6 +573,7 @@
                 desc: "A leveza do creme de laranja numa sobremesa refrescante."
             },
             {
+                id: "mousse-intensa",
                 name: "Mousse de Chocolate Intensa",
                 category: "Copos Gourmet & Sobremesas",
                 tag: "Gourmet",
@@ -498,6 +581,7 @@
                 desc: "O sabor puro do cacau numa textura cremosa e inesquecível."
             },
             {
+                id: "tarte-amendoa",
                 name: "Tarte Dourada de Amêndoa",
                 category: "Copos Gourmet & Sobremesas",
                 tag: "Caseiro",
@@ -505,6 +589,7 @@
                 desc: "A nossa tarte de amêndoa, crocante por fora e macia por dentro."
             },
             {
+                id: "taca-especial",
                 name: "Taça Especial de Sobremesa",
                 category: "Copos Gourmet & Sobremesas",
                 tag: "Familiar",
@@ -512,6 +597,7 @@
                 desc: "A sobremesa perfeita para partilhar com quem mais gosta."
             },
             {
+                id: "guisado-tradicional",
                 name: "Guisado Tradicional Português",
                 category: "Cozinha de Conforto",
                 tag: "Tradição",
@@ -519,6 +605,7 @@
                 desc: "Carne tenra e batatas suculentas cozinhadas lentamente."
             },
             {
+                id: "guisado-carne",
                 name: "Guisado de Carne com Legumes",
                 category: "Cozinha de Conforto",
                 tag: "Conforto",
@@ -526,6 +613,7 @@
                 desc: "O sabor genuíno da cozinha de casa em cada colherada."
             },
             {
+                id: "lentilhas-su",
                 name: "Lentilhas à Moda da Su",
                 category: "Cozinha de Conforto",
                 tag: "Nutritivo",
@@ -581,12 +669,33 @@
             `;
             modal.style.display = 'block';
             document.body.style.overflow = 'hidden';
+            window.location.hash = s.id;
         }
 
         function closeModal(e) {
             document.getElementById('modal').style.display = 'none';
             document.body.style.overflow = 'auto';
+            history.pushState("", document.title, window.location.pathname + window.location.search);
         }
+
+        // --- Deep Linking & Animations ---
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                const s = specialties.find(item => item.id === hash);
+                if (s) openModal(s);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('on');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+            document.querySelectorAll('.card').forEach(el => el.classList.add('rv'));
+            document.querySelectorAll('.card').forEach(el => observer.observe(el));
+        });
 
         render(specialties);
     </script>
